@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OOO 연구실</title>
+  <meta name="description" content="OOO대학교 OOO학과 OOO 연구실 홈페이지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #1d2433;
+      --muted: #5d6677;
+      --line: #e6e2d9;
+      --accent: #1f4e79;
+      --accent-soft: #e8eef5;
+      --radius: 14px;
+      --maxw: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #12161d;
+        --surface: #1a2029;
+        --ink: #e8ebf0;
+        --muted: #9aa3b2;
+        --line: #2a313c;
+        --accent: #7fb0e0;
+        --accent-soft: #1e2a38;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: "Noto Sans KR", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- 상단 메뉴 ---------- */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .logo { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+    .nav ul { display: flex; gap: 22px; list-style: none; }
+    .nav ul a { color: var(--muted); font-size: .95rem; }
+    .nav ul a:hover { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) { .nav ul { gap: 14px; } .nav ul a { font-size: .85rem; } .logo { font-size: 1rem; } }
+    @media (max-width: 420px) { .nav ul li.hide-sm { display: none; } }
+
+    /* ---------- 소개 ---------- */
+    .hero { padding: 72px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center; }
+    .portrait {
+      width: 240px; aspect-ratio: 4 / 5; border-radius: var(--radius);
+      background: var(--accent-soft); position: relative; overflow: hidden;
+      display: grid; place-items: center;
+      font-family: "Noto Serif KR", serif; font-size: 3rem; color: var(--accent);
+    }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow { color: var(--accent); font-weight: 500; font-size: .95rem; letter-spacing: .02em; }
+    h1 { font-family: "Noto Serif KR", serif; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.3; margin: 6px 0 4px; }
+    .role { color: var(--muted); margin-bottom: 18px; }
+    .bio { max-width: 62ch; margin-bottom: 24px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px; font-size: .92rem; font-weight: 500;
+      border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #10161e; } }
+    .btn.primary:hover { opacity: .9; color: #fff; }
+    @media (max-width: 720px) {
+      .hero { padding: 40px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .portrait { width: 180px; }
+    }
+
+    /* ---------- 공통 섹션 ---------- */
+    section.block { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-family: "Noto Serif KR", serif; font-size: 1.6rem; margin-bottom: 8px; }
+    .lead { color: var(--muted); margin-bottom: 28px; }
+
+    /* ---------- 연구 분야 ---------- */
+    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .topic { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .topic .num { font-family: "Noto Serif KR", serif; color: var(--accent); font-size: 1.1rem; }
+    .topic h3 { font-size: 1.05rem; margin: 4px 0 6px; }
+    .topic p { color: var(--muted); font-size: .94rem; }
+
+    /* ---------- 구성원 ---------- */
+    .group-title { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 32px 0 14px; display: flex; align-items: center; gap: 10px; }
+    .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .group-title:first-of-type { margin-top: 0; }
+    .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .member { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; text-align: center; }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--accent-soft); color: var(--accent); position: relative; overflow: hidden;
+      display: grid; place-items: center; font-weight: 700; font-size: 1.4rem;
+    }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .member h3 { font-size: 1rem; }
+    .member .pos { color: var(--muted); font-size: .88rem; }
+    .member .area { font-size: .85rem; margin-top: 6px; }
+    .member .mail { font-size: .82rem; margin-top: 6px; display: inline-block; word-break: break-all; }
+    .alumni { list-style: none; display: grid; gap: 6px; }
+    .alumni li { color: var(--muted); font-size: .94rem; }
+    .alumni li strong { color: var(--ink); font-weight: 500; }
+
+    /* ---------- CV ---------- */
+    .cv-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+    }
+    .timeline { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
+    .timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; }
+    .timeline .yr { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+    @media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; gap: 0; } }
+
+    /* ---------- 연락처 / 하단 ---------- */
+    .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .contact div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .contact .label { color: var(--muted); font-size: .85rem; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">OOO 연구실</a>
+      <ul>
+        <li><a href="#research">연구</a></li>
+        <li><a href="#members">구성원</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li class="hide-sm"><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 자기소개 ===================== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="portrait">
+          홍
+          <!-- 사진: images/profile.jpg 파일을 올리면 자동으로 표시됩니다 -->
+          <img src="images/profile.jpg" alt="홍길동 교수 사진" onerror="this.remove()">
+        </div>
+        <div>
+          <p class="eyebrow">OOO대학교 OOO학과</p>
+          <h1>홍길동</h1>
+          <p class="role">조교수 · OOO 연구실 책임교수</p>
+          <p class="bio">
+            여기에 자기소개를 적어 주세요. 예: 저희 연구실은 기계학습과 데이터 분석을 바탕으로
+            실제 문제를 해결하는 방법을 연구합니다. 관심 있는 학생은 언제든 이메일로 연락 주세요.
+          </p>
+          <div class="links">
+            <a class="btn primary" href="files/cv.pdf" target="_blank">CV 다운로드 (PDF)</a>
+            <a class="btn" href="mailto:email@university.ac.kr">이메일</a>
+            <a class="btn" href="https://scholar.google.com/" target="_blank">Google Scholar</a>
+            <a class="btn" href="https://github.com/" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 연구 분야 ===================== -->
+    <section class="block" id="research">
+      <div class="wrap">
+        <h2>연구 분야</h2>
+        <p class="lead">연구실의 주요 연구 주제를 소개합니다.</p>
+        <div class="topics">
+          <div class="topic">
+            <div class="num">01</div>
+            <h3>연구 주제 1</h3>
+            <p>이 주제에 대한 한두 문장 설명을 적어 주세요.</p>
+          </div>
+          <div class="topic">
+            <div class="num">02</div>
+            <h3>연구 주제 2</h3>
+            <p>이 주제에 대한 한두 문장 설명을 적어 주세요.</p>
+          </div>
+          <div class="topic">
+            <div class="num">03</div>
+            <h3>연구 주제 3</h3>
+            <p>이 주제에 대한 한두 문장 설명을 적어 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 구성원 ===================== -->
+    <section class="block" id="members">
+      <div class="wrap">
+        <h2>구성원</h2>
+        <p class="lead">함께 연구하는 사람들입니다.</p>
+
+        <!--
+          구성원 추가 방법: 아래 <div class="member"> ... </div> 블록 하나를 복사해서 붙여넣고
+          이름, 과정, 연구 분야, 이메일, 사진 파일명을 바꾸면 됩니다.
+          사진이 없으면 이름 첫 글자가 대신 표시됩니다.
+        -->
+
+        <div class="group-title">박사과정</div>
+        <div class="members">
+          <div class="member">
+            <div class="avatar">김<img src="images/member1.jpg" alt="" onerror="this.remove()"></div>
+            <h3>김철수</h3>
+            <p class="pos">박사과정 · 2023–</p>
+            <p class="area">연구 분야를 적어 주세요</p>
+            <a class="mail" href="mailto:member1@university.ac.kr">member1@university.ac.kr</a>
+          </div>
+          <div class="member">
+            <div class="avatar">이<img src="images/member2.jpg" alt="" onerror="this.remove()"></div>
+            <h3>이영희</h3>
+            <p class="pos">박사과정 · 2024–</p>
+            <p class="area">연구 분야를 적어 주세요</p>
+            <a class="mail" href="mailto:member2@university.ac.kr">member2@university.ac.kr</a>
+          </div>
+        </div>
+
+        <div class="group-title">석사과정</div>
+        <div class="members">
+          <div class="member">
+            <div class="avatar">박<img src="images/member3.jpg" alt="" onerror="this.remove()"></div>
+            <h3>박민수</h3>
+            <p class="pos">석사과정 · 2025–</p>
+            <p class="area">연구 분야를 적어 주세요</p>
+            <a class="mail" href="mailto:member3@university.ac.kr">member3@university.ac.kr</a>
+          </div>
+          <div class="member">
+            <div class="avatar">최<img src="images/member4.jpg" alt="" onerror="this.remove()"></div>
+            <h3>최지은</h3>
+            <p class="pos">석사과정 · 2025–</p>
+            <p class="area">연구 분야를 적어 주세요</p>
+            <a class="mail" href="mailto:member4@university.ac.kr">member4@university.ac.kr</a>
+          </div>
+        </div>
+
+        <div class="group-title">학부연구생</div>
+        <div class="members">
+          <div class="member">
+            <div class="avatar">정<img src="images/member5.jpg" alt="" onerror="this.remove()"></div>
+            <h3>정하늘</h3>
+            <p class="pos">학부연구생 · 2026–</p>
+            <p class="area">연구 분야를 적어 주세요</p>
+          </div>
+        </div>
+
+        <div class="group-title">졸업생</div>
+        <ul class="alumni">
+          <li><strong>홍길순</strong> · 석사 2024 → 현재 OOO 연구원</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CV ===================== -->
+    <section class="block" id="cv">
+      <div class="wrap">
+        <h2>CV</h2>
+        <p class="lead">주요 경력과 학력입니다. 전체 내용은 PDF로 확인하세요.</p>
+        <div class="cv-card">
+          <div>
+            <strong>홍길동 Curriculum Vitae</strong>
+            <p class="lead" style="margin:0">최종 업데이트: 2026년 10월</p>
+          </div>
+          <!-- CV 파일: files/cv.pdf 로 업로드하세요 -->
+          <a class="btn primary" href="files/cv.pdf" target="_blank">PDF 열기</a>
+        </div>
+        <ul class="timeline">
+          <li><span class="yr">2024 – 현재</span><span>OOO대학교 OOO학과 조교수</span></li>
+          <li><span class="yr">2021 – 2024</span><span>OOO 연구소 박사후연구원</span></li>
+          <li><span class="yr">2021</span><span>OOO대학교 OOO 박사</span></li>
+          <li><span class="yr">2015</span><span>OOO대학교 OOO 학사</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 연락처 ===================== -->
+    <section class="block" id="contact">
+      <div class="wrap">
+        <h2>연락처</h2>
+        <p class="lead">대학원 진학 및 학부연구생 문의를 환영합니다.</p>
+        <div class="contact">
+          <div><p class="label">이메일</p><a href="mailto:email@university.ac.kr">email@university.ac.kr</a></div>
+          <div><p class="label">연구실 위치</p><p>OOO관 000호</p></div>
+          <div><p class="label">전화</p><p>02-000-0000</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 OOO 연구실 · OOO대학교</div>
+  </footer>
+
+</body>
+</html>
